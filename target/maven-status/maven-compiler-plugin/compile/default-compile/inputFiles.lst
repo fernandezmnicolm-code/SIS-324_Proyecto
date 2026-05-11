@@ -1,0 +1,9 @@
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\RestAppApplication.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\repository\UserRepository.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\config\SecurityConfig.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\controller\AuthController.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\config\DataInitializer.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\service\CustomUserDetailsService.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\model\User.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\controller\UserController.java
+D:\SIS324_proyecto\SIS-324_Proyecto\src\main\java\com\restapp\service\UserService.java

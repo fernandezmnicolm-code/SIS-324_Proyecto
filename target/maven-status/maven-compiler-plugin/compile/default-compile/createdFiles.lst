@@ -1,0 +1,9 @@
+com\restapp\controller\AuthController.class
+com\restapp\service\UserService.class
+com\restapp\RestAppApplication.class
+com\restapp\controller\UserController.class
+com\restapp\model\User.class
+com\restapp\service\CustomUserDetailsService.class
+com\restapp\config\SecurityConfig.class
+com\restapp\config\DataInitializer.class
+com\restapp\repository\UserRepository.class

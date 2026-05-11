@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestApp - Gestión de Usuarios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Notification System -->
+        <div id="notification" class="notification hidden"></div>
+
+        <!-- Login Section -->
+        <section id="login-section" class="auth-card">
+            <div class="brand">
+                <h1>Rest<span>App</span></h1>
+                <p>Sabores que inspiran</p>
+            </div>
+            <form id="login-form">
+                <h2>Iniciar Sesión</h2>
+                <div class="input-group">
+                    <label for="login-email">Correo electrónico</label>
+                    <input type="email" id="login-email" required placeholder="ejemplo@restapp.com">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="login-btn">
+                    <span class="btn-text">Entrar</span>
+                    <div class="spinner hidden"></div>
+                </button>
+                <p class="auth-footer">¿No tienes cuenta? <a href="#" id="show-register">Crear cuenta</a></p>
+            </form>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register-section" class="auth-card hidden">
+            <div class="brand">
+                <h1>Rest<span>App</span></h1>
+                <p>Únete a nuestra mesa</p>
+            </div>
+            <form id="register-form">
+                <h2>Registro</h2>
+                <div class="input-group">
+                    <label for="reg-fullname">Nombre completo</label>
+                    <input type="text" id="reg-fullname" required placeholder="Juan Pérez">
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Correo electrónico</label>
+                    <input type="email" id="reg-email" required placeholder="email@ejemplo.com">
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                <div class="input-group">
+                    <label for="reg-confirm-password">Confirmar contraseña</label>
+                    <input type="password" id="reg-confirm-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="register-btn">
+                    <span class="btn-text">Registrarse</span>
+                    <div class="spinner hidden"></div>
+                </button>
+                <p class="auth-footer">¿Ya tienes cuenta? <a href="#" id="show-login">Iniciar sesión</a></p>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="dashboard-card hidden">
+            <header class="dash-header">
+                <div class="user-info">
+                    <div class="avatar" id="user-avatar">?</div>
+                    <div>
+                        <h2 id="welcome-user">Bienvenido, Usuario</h2>
+                        <span id="user-role" class="badge">Rol</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-secondary">Cerrar Sesión</button>
+            </header>
+            <main class="dash-content">
+                <div id="admin-panel" class="hidden">
+                    <div class="panel-header">
+                        <h3>Gestión de Usuarios</h3>
+                        <button id="btn-add-user" class="btn-primary">+ Nuevo Usuario</button>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="search-user" placeholder="Buscar por email...">
+                    </div>
+                    <div class="table-container">
+                        <table id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Users injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="client-panel" class="hidden">
+                    <div class="placeholder-content">
+                        <div class="icon">🍽️</div>
+                        <h3>Panel de Cliente</h3>
+                        <p>Bienvenido. Pronto podrás gestionar tus pedidos y reservas desde aquí.</p>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- User Modal -->
+        <div id="user-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2 id="modal-title">Nuevo Usuario</h2>
+                <form id="user-form">
+                    <input type="hidden" id="user-id">
+                    <div class="input-group">
+                        <label for="user-fullname">Nombre completo</label>
+                        <input type="text" id="user-fullname" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="user-email">Correo electrónico</label>
+                        <input type="email" id="user-email" required>
+                    </div>
+                    <div id="password-group" class="input-group">
+                        <label for="user-password">Contraseña</label>
+                        <input type="password" id="user-password">
+                    </div>
+                    <div class="input-group">
+                        <label for="user-role">Rol</label>
+                        <select id="user-role">
+                            <option value="CLIENTE">CLIENTE</option>
+                            <option value="ADMIN">ADMIN</option>
+                        </select>
+                    </div>
+                    <div id="status-group" class="input-group hidden">
+                        <label for="user-active">Activo</label>
+                        <select id="user-active">
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="save-user-btn">Guardar Usuario</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
