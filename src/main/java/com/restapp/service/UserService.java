@@ -89,8 +89,7 @@ public class UserService {
     public void deleteUser(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
-        // Soft delete
-        user.setActive(false);
-        userRepository.save(user);
+        // Hard delete as requested for administrative management
+        userRepository.delete(user);
     }
 }

@@ -37,6 +37,9 @@ public class UserController {
         try {
             return ResponseEntity.ok(userService.registerUser(user));
         } catch (RuntimeException e) {
+            if (e.getMessage().contains("ya está en uso")) {
+                return ResponseEntity.status(409).body(Map.of("message", e.getMessage()));
+            }
             return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
         }
     }
@@ -65,7 +68,7 @@ public class UserController {
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
         try {
             userService.deleteUser(id);
-            return ResponseEntity.ok(Map.of("message", "Usuario desactivado con éxito"));
+            return ResponseEntity.ok(Map.of("message", "Usuario eliminado con éxito"));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
         }
